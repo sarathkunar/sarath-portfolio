@@ -1569,6 +1569,10 @@ ul {
 }
 
 /* Bespoke Illustrative UI Mockups */
+.mockup-link {
+  display: block;
+}
+
 .mockup-frame {
   border-radius: var(--radius-md);
   background: linear-gradient(160deg, #0d101d 0%, #07080f 100%);

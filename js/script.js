@@ -35,8 +35,8 @@
           'Interactive user interface',
         ],
         stack: ['Python', 'Machine Learning', 'Random Forest', 'Flask', 'HTML', 'CSS', 'JavaScript'],
-        liveUrl: '', // Add live deployment URL when hosted
-        githubUrl: '', // Add GitHub repository URL when published
+        liveUrl: 'https://crop-recommendation-system-shara5.vercel.app/',
+        githubUrl: 'https://github.com/sarathkunar/Crop-Recommendation-System',
       },
       car: {
         category: 'PROJECT 02 // MACHINE LEARNING | PYTHON',
@@ -52,8 +52,8 @@
           'Exploratory Data Analysis',
         ],
         stack: ['Python', 'Machine Learning', 'Flask', 'HTML', 'CSS', 'JavaScript'],
-        liveUrl: '', // Add live deployment URL when hosted
-        githubUrl: '', // Add GitHub repository URL when published
+        liveUrl: 'https://carprice123.onrender.com/',
+        githubUrl: 'https://github.com/sarathkunar/carprice123',
       },
     },
   };
@@ -249,11 +249,25 @@
   }
 
   function initProjects() {
-    document.querySelectorAll('.js-project-view').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-project');
-        openProjectModal(key);
-      });
+    document.querySelectorAll('.js-project-view').forEach((el) => {
+      const key = el.getAttribute('data-project');
+      const project = PORTFOLIO_CONFIG.projects[key];
+      if (project && project.liveUrl) {
+        if (el.tagName === 'A') {
+          el.setAttribute('href', project.liveUrl);
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          el.addEventListener('click', () => {
+            window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
+          });
+        }
+      } else {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openProjectModal(key);
+        });
+      }
     });
 
     document.querySelectorAll('.js-project-github').forEach((link) => {
