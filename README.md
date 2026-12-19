@@ -1,5 +1,8 @@
 # Sarath Kumar M — Developer Portfolio
 
+**Live Portfolio (Render):** https://sarath-portfolio-uqo4.onrender.com/
+**Live Portfolio (GitHub Pages):** https://sarathkunar.github.io/sarath-portfolio/
+
 Personal developer portfolio for **Sarath Kumar M** (Information Technology Undergraduate | Python Developer | Machine Learning Enthusiast).
 
 ## Project Structure
