@@ -109,6 +109,9 @@
         </button>
       </div>
     </nav>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress"></div>
+    </div>
   </header>
 
   <!-- Mobile Navigation Drawer -->
@@ -139,208 +142,263 @@
   </div>
 
   <main id="main-content">
-    <!-- ==================== HERO SECTION ==================== -->
+    <!-- ==================== HERO SECTION (ROYAL ATELIER STAGE) ==================== -->
     <section id="home" class="hero section">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <div class="availability-pill hero-anim">
-            <span class="availability-pill__dot" aria-hidden="true"></span>
-            <span class="mono">AVAILABLE FOR OPPORTUNITIES &bull; B.TECH IT '27</span>
+      <div class="container">
+        <div class="hero__frame">
+          <span class="hero__corner hero__corner--tl" aria-hidden="true"></span>
+          <span class="hero__corner hero__corner--tr" aria-hidden="true"></span>
+          <span class="hero__corner hero__corner--bl" aria-hidden="true"></span>
+          <span class="hero__corner hero__corner--br" aria-hidden="true"></span>
+
+          <!-- Top Editorial Masthead Strip -->
+          <div class="hero__masthead hero-anim">
+            <span class="mono masthead-tag">FOLIO // EDITION '27</span>
+            <div class="availability-pill">
+              <span class="availability-pill__dot" aria-hidden="true"></span>
+              <span class="mono">AVAILABLE FOR OPPORTUNITIES &bull; B.TECH IT '27</span>
+            </div>
+            <span class="mono masthead-tag masthead-tag--right">HOSUR &bull; TAMIL NADU</span>
           </div>
 
-          <div class="hero__eyebrow hero-anim">
-            <span class="hero__avatar">
-              <img src="assets/images/sarath-profile.jpg" alt="Sarath Kumar M" width="796" height="1024" />
-            </span>
-            <span class="mono accent-text">HELLO, I'M SARATH KUMAR M.</span>
+          <div class="hero__grid">
+            <div class="hero__content">
+              <p class="hero__eyebrow hero-anim">
+                <span class="eyebrow-rule" aria-hidden="true"></span>
+                <span class="mono accent-text">HELLO, I'M SARATH KUMAR M.</span>
+              </p>
+
+              <h1 class="hero__title">
+                <span class="hero__line-wrap"><span class="hero__line">BUILDING DIGITAL</span></span>
+                <span class="hero__line-wrap"><span class="hero__line hero__line--italic gradient-text">EXPERIENCES.</span></span>
+                <span class="hero__line-wrap"><span class="hero__line hero__line--sub">CODE. CREATE. INNOVATE.</span></span>
+              </h1>
+
+              <p class="hero__role hero-anim">
+                Information Technology Undergraduate <span class="divider-pipe">|</span> Python Developer <span class="divider-pipe">|</span> Machine Learning Enthusiast
+              </p>
+
+              <p class="hero__desc hero-anim">
+                I'm an Information Technology undergraduate passionate about Python development, Machine Learning, and building innovative digital solutions.
+              </p>
+
+              <div class="hero__cta-group hero-anim">
+                <a href="#projects" class="btn btn--primary magnetic-btn ripple-btn" data-cursor="VIEW">
+                  <span>View My Projects</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a
+                  href="https://drive.google.com/file/d/1gQ7qrrD72zYyWSZmoRCbPOT1u818LqTT/view?usp=drivesdk"
+                  class="btn btn--glass magnetic-btn ripple-btn js-resume-download"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="PDF"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Download Resume</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right-side Royal Arch Pedestal + 3D Orbital Geometry -->
+            <div class="hero__visual hero-anim" data-cursor="DRAG">
+              <div class="hero-stage">
+                <div class="hero-stage__halo"></div>
+                <canvas id="hero-three-canvas" class="hero-stage__canvas" aria-label="Interactive 3D geometric neural visualization"></canvas>
+
+                <!-- Royal Arch Portrait Frame -->
+                <div class="hero-arch">
+                  <img
+                    src="assets/images/sarath-profile.jpg"
+                    alt="Portrait of Sarath Kumar M"
+                    width="796"
+                    height="1024"
+                  />
+                  <div class="hero-arch__plaque">
+                    <span class="mono">SARATH KUMAR M.</span>
+                    <small>B.Tech IT &bull; 8.02 CGPA</small>
+                  </div>
+                </div>
+
+                <!-- HUD Floating Code / Metric Overlays -->
+                <div class="hud-card hud-card--top" data-parallax="18">
+                  <div class="hud-card__header">
+                    <span class="hud-dot hud-dot--blue"></span>
+                    <span class="mono">MODEL.CORE</span>
+                  </div>
+                  <pre class="hud-code"><code><span class="c-purple">def</span> <span class="c-blue">innovate</span>(data):
+  <span class="c-muted">return</span> ml_model.predict(data)</code></pre>
+                </div>
+
+                <div class="hud-card hud-card--bottom" data-parallax="-14">
+                  <span class="mono hud-card__label">FOCUS STACK</span>
+                  <div class="hud-tags">
+                    <span>Python</span>
+                    <span>ML</span>
+                    <span>Web</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <h1 class="hero__title">
-            <span class="hero__line-wrap"><span class="hero__line">BUILDING DIGITAL</span></span>
-            <span class="hero__line-wrap"><span class="hero__line gradient-text">EXPERIENCES.</span></span>
-            <span class="hero__line-wrap"><span class="hero__line hero__line--sub">CODE. CREATE. INNOVATE.</span></span>
-          </h1>
-
-          <p class="hero__role hero-anim">
-            Information Technology Undergraduate <span class="divider-pipe">|</span> Python Developer <span class="divider-pipe">|</span> Machine Learning Enthusiast
-          </p>
-
-          <p class="hero__desc hero-anim">
-            I'm an Information Technology undergraduate passionate about Python development, Machine Learning, and building innovative digital solutions.
-          </p>
-
-          <div class="hero__cta-group hero-anim">
-            <a href="#projects" class="btn btn--primary magnetic-btn ripple-btn" data-cursor="VIEW">
-              <span>View My Projects</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a
-              href="https://drive.google.com/file/d/1gQ7qrrD72zYyWSZmoRCbPOT1u818LqTT/view?usp=drivesdk"
-              class="btn btn--glass magnetic-btn ripple-btn js-resume-download"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="PDF"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span>Download Resume</span>
-            </a>
-          </div>
-
-          <div class="hero__telemetry hero-anim">
+          <!-- Bottom Architectural Strip -->
+          <div class="hero__footer-strip hero-anim">
             <div class="telemetry-item">
               <span class="telemetry-item__label mono">LOCATION</span>
-              <span class="telemetry-item__value">Hosur, TN, India</span>
+              <span class="telemetry-item__value">Hosur, Tamil Nadu, India</span>
             </div>
             <div class="telemetry-item">
-              <span class="telemetry-item__label mono">DEGREE</span>
-              <span class="telemetry-item__value">B.Tech IT (2027)</span>
+              <span class="telemetry-item__label mono">INSTITUTION</span>
+              <span class="telemetry-item__value">AVS Engineering College</span>
             </div>
             <div class="telemetry-item">
-              <span class="telemetry-item__label mono">CGPA</span>
-              <span class="telemetry-item__value">8.02 / 10</span>
+              <span class="telemetry-item__label mono">ACADEMIC SCORE</span>
+              <span class="telemetry-item__value">8.02 / 10 CGPA</span>
             </div>
-          </div>
-        </div>
-
-        <!-- Right-side Interactive 3D Geometric Visual -->
-        <div class="hero__visual hero-anim" data-cursor="DRAG">
-          <div class="hero-stage">
-            <div class="hero-stage__halo"></div>
-            <canvas id="hero-three-canvas" class="hero-stage__canvas" aria-label="Interactive 3D geometric neural visualization"></canvas>
-
-            <!-- HUD Floating Code / Metric Overlays -->
-            <div class="hud-card hud-card--top glass-card" data-parallax="18">
-              <div class="hud-card__header">
-                <span class="hud-dot hud-dot--blue"></span>
-                <span class="mono">MODEL.CORE</span>
-              </div>
-              <pre class="hud-code"><code><span class="c-purple">def</span> <span class="c-blue">innovate</span>(data):
-  <span class="c-muted">return</span> ml_model.predict(data)</code></pre>
-            </div>
-
-            <div class="hud-card hud-card--bottom glass-card" data-parallax="-14">
-              <span class="mono hud-card__label">FOCUS STACK</span>
-              <div class="hud-tags">
-                <span>Python</span>
-                <span>ML</span>
-                <span>Web</span>
-              </div>
-            </div>
+            <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+              <span class="scroll-indicator__text mono">SCROLL TO EXPLORE</span>
+              <span class="scroll-indicator__arrow" aria-hidden="true">&darr;</span>
+            </a>
           </div>
         </div>
       </div>
-
-      <!-- Scroll Indicator -->
-      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
-        <span class="scroll-indicator__mouse">
-          <span class="scroll-indicator__wheel"></span>
-        </span>
-        <span class="scroll-indicator__text mono">SCROLL TO EXPLORE</span>
-      </a>
     </section>
 
-    <!-- ==================== ABOUT ME SECTION ==================== -->
+    <!-- ==================== ROYAL EDITORIAL RIBBON ==================== -->
+    <div class="royal-ribbon" aria-hidden="true">
+      <div class="royal-ribbon__track mono">
+        <span>PYTHON DEVELOPMENT</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>MACHINE LEARNING</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>DATA PREPROCESSING</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>REGRESSION ALGORITHMS</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>FLASK APPLICATIONS</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>WEB INTERFACES</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>PYTHON DEVELOPMENT</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>MACHINE LEARNING</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>DATA PREPROCESSING</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>REGRESSION ALGORITHMS</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>FLASK APPLICATIONS</span>
+        <span class="ribbon-gem">&#10022;</span>
+        <span>WEB INTERFACES</span>
+        <span class="ribbon-gem">&#10022;</span>
+      </div>
+    </div>
+
+    <!-- ==================== ABOUT ME SECTION (EDITORIAL DOSSIER) ==================== -->
     <section id="about" class="section about">
       <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-code mono">[ 01 // IDENTITY ]</span>
-          <h2 class="section-title">WHO <span class="gradient-text">AM I?</span></h2>
-        </div>
-
-        <div class="about__grid">
-          <div class="about__narrative glass-card tilt-card reveal-up">
-            <div class="card-glow"></div>
-            <div class="about__profile-row">
-              <figure class="about__portrait">
-                <img
-                  src="assets/images/sarath-profile.jpg"
-                  alt="Portrait of Sarath Kumar M"
-                  width="796"
-                  height="1024"
-                />
-                <figcaption class="about__portrait-tag mono">ID // SARATH M.</figcaption>
-              </figure>
-              <div class="about__intro">
-                <div class="about__badge mono">DEVELOPER PROFILE</div>
-                <p class="about__lead">
-                  I am Sarath Kumar M, an Information Technology undergraduate at AVS Engineering College. I am passionate about software development, Python programming, Machine Learning, and exploring new technologies.
-                </p>
-              </div>
+        <div class="about__editorial-grid">
+          <!-- Sticky Left Dossier Column -->
+          <aside class="about__sidebar reveal-up">
+            <div class="section-header section-header--compact">
+              <span class="section-code mono">[ I // IDENTITY DOSSIER ]</span>
+              <h2 class="section-title">WHO <span class="gradient-text">AM I?</span></h2>
             </div>
-            <p class="about__body">
-              I enjoy solving problems and developing practical applications that address real-world challenges. My goal is to become a skilled software developer and continuously improve my technical knowledge.
-            </p>
 
-            <div class="about__pillars">
-              <div class="pillar">
-                <span class="pillar__icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <div>
-                  <h3>Academic Journey</h3>
-                  <p>Pursuing B.Tech Information Technology at AVS Engineering College under Anna University (Class of 2027).</p>
-                </div>
+            <div class="dossier-ledger glass-card">
+              <div class="card-glow"></div>
+              <div class="ledger-header">
+                <span class="mono ledger-title">ACADEMIC LEDGER</span>
+                <span class="ledger-crest" aria-hidden="true">&#9830;</span>
               </div>
-              <div class="pillar">
-                <span class="pillar__icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="12" cy="12" r="3" />
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                  </svg>
-                </span>
-                <div>
-                  <h3>Professional Interests</h3>
-                  <p>Python backend systems, Machine Learning predictive modeling, Data Preprocessing, and clean Web UI engineering.</p>
+              <dl class="ledger-rows">
+                <div class="ledger-row">
+                  <dt class="mono">DEGREE</dt>
+                  <dd>B.Tech Information Technology</dd>
                 </div>
-              </div>
+                <div class="ledger-row">
+                  <dt class="mono">INSTITUTION</dt>
+                  <dd>AVS Engineering College</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="mono">UNIVERSITY</dt>
+                  <dd>Anna University</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="mono">GRADUATION</dt>
+                  <dd>2027</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="mono">CUMULATIVE GPA</dt>
+                  <dd class="ledger-highlight">8.02 / 10</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="mono">LOCATION</dt>
+                  <dd>Hosur, Tamil Nadu</dd>
+                </div>
+              </dl>
             </div>
-          </div>
+          </aside>
 
-          <div class="about__stats">
-            <article class="stat-card glass-card tilt-card reveal-up">
+          <!-- Right Editorial Narrative Column -->
+          <div class="about__main-col">
+            <article class="about__narrative glass-card tilt-card reveal-up">
               <div class="card-glow"></div>
-              <span class="stat-card__code mono">ACADEMIC SCORE</span>
-              <div class="stat-card__value gradient-text">8.02<span class="stat-card__unit">/10</span></div>
-              <p class="stat-card__label">Current CGPA</p>
+              <div class="about__badge mono">DEVELOPER MONOGRAPH</div>
+              <p class="about__lead about__lead--dropcap">
+                I am Sarath Kumar M, an Information Technology undergraduate at AVS Engineering College. I am passionate about software development, Python programming, Machine Learning, and exploring new technologies.
+              </p>
+              <p class="about__body">
+                I enjoy solving problems and developing practical applications that address real-world challenges. My goal is to become a skilled software developer and continuously improve my technical knowledge.
+              </p>
             </article>
 
-            <article class="stat-card glass-card tilt-card reveal-up">
-              <div class="card-glow"></div>
-              <span class="stat-card__code mono">GRADUATION</span>
-              <div class="stat-card__value">2027</div>
-              <p class="stat-card__label">B.Tech Information Technology</p>
-            </article>
+            <div class="about__pillars-row">
+              <article class="pillar-card glass-card tilt-card reveal-up">
+                <div class="card-glow"></div>
+                <div class="pillar-card__top">
+                  <span class="pillar__icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="mono pillar-index">01 // HERITAGE</span>
+                </div>
+                <h3>Academic Journey</h3>
+                <p>Pursuing B.Tech Information Technology at AVS Engineering College under Anna University (Class of 2027) with an 8.02/10 CGPA.</p>
+              </article>
 
-            <article class="stat-card glass-card tilt-card reveal-up">
-              <div class="card-glow"></div>
-              <span class="stat-card__code mono">INSTITUTION</span>
-              <div class="stat-card__title">AVS Engineering College</div>
-              <p class="stat-card__label">Affiliated to Anna University</p>
-            </article>
-
-            <article class="stat-card glass-card tilt-card reveal-up">
-              <div class="card-glow"></div>
-              <span class="stat-card__code mono">BASE LOCATION</span>
-              <div class="stat-card__title">Hosur, Tamil Nadu</div>
-              <p class="stat-card__label">India</p>
-            </article>
+              <article class="pillar-card glass-card tilt-card reveal-up">
+                <div class="card-glow"></div>
+                <div class="pillar-card__top">
+                  <span class="pillar__icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                  </span>
+                  <span class="mono pillar-index">02 // FOCUS</span>
+                </div>
+                <h3>Professional Interests</h3>
+                <p>Python backend systems, Machine Learning predictive modeling, Data Preprocessing, Regression Algorithms, and clean Web UI engineering.</p>
+              </article>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SKILLS SECTION ==================== -->
+    <!-- ==================== SKILLS SECTION (NUMBERED ARCHITECTURAL LEDGER) ==================== -->
     <section id="skills" class="section skills">
       <div class="container">
         <div class="section-header section-header--split reveal-up">
           <div>
-            <span class="section-code mono">[ 02 // CAPABILITIES ]</span>
+            <span class="section-code mono">[ II // CRAFT &amp; CAPABILITIES ]</span>
             <h2 class="section-title">TECHNICAL <span class="gradient-text">ARSENAL</span></h2>
           </div>
           <div class="skills-filter" role="tablist" aria-label="Filter skills by category">
@@ -352,137 +410,159 @@
           </div>
         </div>
 
-        <div class="skills__grid">
-          <!-- Programming -->
-          <article class="skill-card glass-card tilt-card reveal-up" data-category="programming">
-            <div class="card-glow"></div>
-            <div class="skill-card__top">
+        <div class="skills__ledger glass-card reveal-up">
+          <div class="card-glow"></div>
+
+          <!-- 01 Programming -->
+          <article class="skill-card skill-folio-row" data-category="programming">
+            <div class="skill-folio__head">
+              <span class="skill-roman mono">01</span>
               <div class="skill-icon skill-icon--purple" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
-              <span class="skill-indicator mono"><span class="pulse-dot"></span>CORE LANGUAGE</span>
+              <div>
+                <span class="skill-indicator mono"><span class="pulse-dot"></span>CORE LANGUAGE</span>
+                <h3 class="skill-card__title">Programming</h3>
+              </div>
             </div>
-            <h3 class="skill-card__title">Programming</h3>
             <p class="skill-card__desc">Clean, modular Python scripting for data pipelines, Flask backends, and ML model orchestration.</p>
-            <ul class="skill-tags">
-              <li class="skill-tag"><span class="tag-pulse"></span>Python</li>
-            </ul>
-            <div class="skill-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
+            <div class="skill-folio__tags">
+              <ul class="skill-tags">
+                <li class="skill-tag"><span class="tag-pulse"></span>Python</li>
+              </ul>
+              <div class="skill-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </article>
 
-          <!-- Frontend -->
-          <article class="skill-card glass-card tilt-card reveal-up" data-category="frontend">
-            <div class="card-glow"></div>
-            <div class="skill-card__top">
+          <!-- 02 Frontend -->
+          <article class="skill-card skill-folio-row" data-category="frontend">
+            <div class="skill-folio__head">
+              <span class="skill-roman mono">02</span>
               <div class="skill-icon skill-icon--blue" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <rect x="3" y="4" width="18" height="14" rx="2" />
                   <path d="M8 21h8M12 18v3" stroke-linecap="round" />
                 </svg>
               </div>
-              <span class="skill-indicator mono"><span class="pulse-dot"></span>UI ENGINEERING</span>
+              <div>
+                <span class="skill-indicator mono"><span class="pulse-dot"></span>UI ENGINEERING</span>
+                <h3 class="skill-card__title">Frontend</h3>
+              </div>
             </div>
-            <h3 class="skill-card__title">Frontend</h3>
             <p class="skill-card__desc">Responsive, accessible, and interactive web interfaces built on modern web standards.</p>
-            <ul class="skill-tags">
-              <li class="skill-tag"><span class="tag-pulse"></span>HTML</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>CSS</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>JavaScript</li>
-            </ul>
-            <div class="skill-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
+            <div class="skill-folio__tags">
+              <ul class="skill-tags">
+                <li class="skill-tag"><span class="tag-pulse"></span>HTML</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>CSS</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>JavaScript</li>
+              </ul>
+              <div class="skill-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </article>
 
-          <!-- Database -->
-          <article class="skill-card glass-card tilt-card reveal-up" data-category="programming">
-            <div class="card-glow"></div>
-            <div class="skill-card__top">
+          <!-- 03 Database -->
+          <article class="skill-card skill-folio-row" data-category="programming">
+            <div class="skill-folio__head">
+              <span class="skill-roman mono">03</span>
               <div class="skill-icon skill-icon--purple" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <ellipse cx="12" cy="5" rx="9" ry="3" />
                   <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
                   <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
                 </svg>
               </div>
-              <span class="skill-indicator mono"><span class="pulse-dot"></span>RELATIONAL DATA</span>
+              <div>
+                <span class="skill-indicator mono"><span class="pulse-dot"></span>RELATIONAL DATA</span>
+                <h3 class="skill-card__title">Database</h3>
+              </div>
             </div>
-            <h3 class="skill-card__title">Database</h3>
             <p class="skill-card__desc">Structured schema design, querying, and relational data management.</p>
-            <ul class="skill-tags">
-              <li class="skill-tag"><span class="tag-pulse"></span>MySQL</li>
-            </ul>
-            <div class="skill-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
+            <div class="skill-folio__tags">
+              <ul class="skill-tags">
+                <li class="skill-tag"><span class="tag-pulse"></span>MySQL</li>
+              </ul>
+              <div class="skill-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </article>
 
-          <!-- Machine Learning -->
-          <article class="skill-card glass-card tilt-card reveal-up skill-card--wide" data-category="ml">
-            <div class="card-glow"></div>
-            <div class="skill-card__top">
+          <!-- 04 Machine Learning -->
+          <article class="skill-card skill-folio-row" data-category="ml">
+            <div class="skill-folio__head">
+              <span class="skill-roman mono">04</span>
               <div class="skill-icon skill-icon--blue" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <circle cx="6" cy="6" r="2.5" />
                   <circle cx="18" cy="6" r="2.5" />
                   <circle cx="12" cy="18" r="2.5" />
                   <path d="M8.2 7.4l7.6 0M7.2 8.2l3.6 7.5M16.8 8.2l-3.6 7.5" stroke-linecap="round" />
                 </svg>
               </div>
-              <span class="skill-indicator mono"><span class="pulse-dot"></span>PREDICTIVE INTELLIGENCE</span>
+              <div>
+                <span class="skill-indicator mono"><span class="pulse-dot"></span>PREDICTIVE INTELLIGENCE</span>
+                <h3 class="skill-card__title">Machine Learning</h3>
+              </div>
             </div>
-            <h3 class="skill-card__title">Machine Learning</h3>
             <p class="skill-card__desc">End-to-end ML workflow from exploratory data analysis and preprocessing to predictive classification and regression models.</p>
-            <ul class="skill-tags">
-              <li class="skill-tag"><span class="tag-pulse"></span>Machine Learning</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>Data Preprocessing</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>Classification</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>Regression</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>Linear Regression</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>Regression Algorithms</li>
-            </ul>
-            <div class="skill-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
+            <div class="skill-folio__tags">
+              <ul class="skill-tags">
+                <li class="skill-tag"><span class="tag-pulse"></span>Machine Learning</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>Data Preprocessing</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>Classification</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>Regression</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>Linear Regression</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>Regression Algorithms</li>
+              </ul>
+              <div class="skill-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </article>
 
-          <!-- Tools -->
-          <article class="skill-card glass-card tilt-card reveal-up" data-category="tools">
-            <div class="card-glow"></div>
-            <div class="skill-card__top">
+          <!-- 05 Tools -->
+          <article class="skill-card skill-folio-row" data-category="tools">
+            <div class="skill-folio__head">
+              <span class="skill-roman mono">05</span>
               <div class="skill-icon skill-icon--purple" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </div>
-              <span class="skill-indicator mono"><span class="pulse-dot"></span>WORKFLOW &amp; SUITE</span>
+              <div>
+                <span class="skill-indicator mono"><span class="pulse-dot"></span>WORKFLOW &amp; SUITE</span>
+                <h3 class="skill-card__title">Tools</h3>
+              </div>
             </div>
-            <h3 class="skill-card__title">Tools</h3>
             <p class="skill-card__desc">Version control, collaborative code hosting, development environment, and data documentation tools.</p>
-            <ul class="skill-tags">
-              <li class="skill-tag"><span class="tag-pulse"></span>Git</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>GitHub</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>VS Code</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>Microsoft Excel</li>
-              <li class="skill-tag"><span class="tag-pulse"></span>Microsoft Office</li>
-            </ul>
-            <div class="skill-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
+            <div class="skill-folio__tags">
+              <ul class="skill-tags">
+                <li class="skill-tag"><span class="tag-pulse"></span>Git</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>GitHub</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>VS Code</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>Microsoft Excel</li>
+                <li class="skill-tag"><span class="tag-pulse"></span>Microsoft Office</li>
+              </ul>
+              <div class="skill-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PROJECTS SECTION ==================== -->
+    <!-- ==================== PROJECTS SECTION (ALTERNATING EDITORIAL SPREADS) ==================== -->
     <section id="projects" class="section projects">
       <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-code mono">[ 03 // SELECTED WORK ]</span>
+        <div class="section-header section-header--centered reveal-up">
+          <span class="section-code mono">[ III // SELECTED WORKS ]</span>
           <h2 class="section-title">FEATURED <span class="gradient-text">PROJECTS</span></h2>
           <p class="section-subtitle">Practical Machine Learning applications engineered with Python, Flask, and interactive web interfaces.</p>
         </div>
@@ -500,48 +580,48 @@
                 aria-label="Open Crop Recommendation System live app"
                 data-cursor="LIVE"
               >
-              <div class="mockup-frame mockup-frame--crop" aria-label="Illustrative UI mockup of Crop Recommendation System">
-                <div class="mockup-topbar">
-                  <div class="mockup-dots"><span></span><span></span><span></span></div>
-                  <span class="mono mockup-route">crop-recommendation-system-shara5.vercel.app</span>
-                  <span class="mockup-badge">RANDOM FOREST</span>
-                </div>
-                <div class="mockup-body">
-                  <div class="mockup-metrics">
-                    <div class="m-chip"><span>N</span><strong>90</strong></div>
-                    <div class="m-chip"><span>P</span><strong>42</strong></div>
-                    <div class="m-chip"><span>K</span><strong>43</strong></div>
-                    <div class="m-chip"><span>pH</span><strong>6.5</strong></div>
-                    <div class="m-chip"><span>Temp</span><strong>21°C</strong></div>
-                    <div class="m-chip"><span>Humid</span><strong>82%</strong></div>
-                    <div class="m-chip"><span>Rain</span><strong>202mm</strong></div>
+                <div class="mockup-frame mockup-frame--crop" aria-label="Illustrative UI mockup of Crop Recommendation System">
+                  <div class="mockup-topbar">
+                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                    <span class="mono mockup-route">crop-recommendation-system-shara5.vercel.app</span>
+                    <span class="mockup-badge">RANDOM FOREST</span>
                   </div>
-                  <div class="mockup-output">
-                    <div>
-                      <span class="mono m-label">INFERENCE OUTPUT</span>
-                      <div class="m-result">Optimal Crop Recommendation</div>
+                  <div class="mockup-body">
+                    <div class="mockup-metrics">
+                      <div class="m-chip"><span>N</span><strong>90</strong></div>
+                      <div class="m-chip"><span>P</span><strong>42</strong></div>
+                      <div class="m-chip"><span>K</span><strong>43</strong></div>
+                      <div class="m-chip"><span>pH</span><strong>6.5</strong></div>
+                      <div class="m-chip"><span>Temp</span><strong>21°C</strong></div>
+                      <div class="m-chip"><span>Humid</span><strong>82%</strong></div>
+                      <div class="m-chip"><span>Rain</span><strong>202mm</strong></div>
                     </div>
-                    <div class="m-pulse-ring" aria-hidden="true">
-                      <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
-                        <circle cx="22" cy="22" r="19" stroke="rgba(244,217,160,0.28)" stroke-width="2" />
-                        <path d="M22 3 A19 19 0 1 1 5.5 31.5" stroke="#F4D9A0" stroke-width="2.5" stroke-linecap="round" />
-                        <path d="M16 22l4 4 8-8" stroke="#C8792C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
+                    <div class="mockup-output">
+                      <div>
+                        <span class="mono m-label">INFERENCE OUTPUT</span>
+                        <div class="m-result">Optimal Crop Recommendation</div>
+                      </div>
+                      <div class="m-pulse-ring" aria-hidden="true">
+                        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                          <circle cx="22" cy="22" r="19" stroke="rgba(244,217,160,0.28)" stroke-width="2" />
+                          <path d="M22 3 A19 19 0 1 1 5.5 31.5" stroke="#F4D9A0" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M16 22l4 4 8-8" stroke="#C8792C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="mockup-bars" aria-hidden="true">
+                      <div class="m-bar"><span style="width: 78%"></span></div>
+                      <div class="m-bar"><span style="width: 62%"></span></div>
+                      <div class="m-bar"><span style="width: 90%"></span></div>
                     </div>
                   </div>
-                  <div class="mockup-bars" aria-hidden="true">
-                    <div class="m-bar"><span style="width: 78%"></span></div>
-                    <div class="m-bar"><span style="width: 62%"></span></div>
-                    <div class="m-bar"><span style="width: 90%"></span></div>
-                  </div>
                 </div>
-              </div>
               </a>
             </div>
 
             <div class="project-card__info">
               <div class="project-card__meta">
-                <span class="project-index mono">PROJECT 01</span>
+                <span class="project-index mono">FOLIO 01 // PROJECT 01</span>
                 <span class="project-category mono">Machine Learning | Python</span>
               </div>
               <h3 class="project-card__title">CROP RECOMMENDATION SYSTEM</h3>
@@ -618,8 +698,8 @@
             </div>
           </article>
 
-          <!-- PROJECT 02: CAR PRICE PREDICTION SYSTEM -->
-          <article class="project-card glass-card reveal-up" data-project-id="car-price">
+          <!-- PROJECT 02: CAR PRICE PREDICTION SYSTEM (REVERSED Z-PATTERN SPREAD) -->
+          <article class="project-card project-card--reverse glass-card reveal-up" data-project-id="car-price">
             <div class="card-glow"></div>
             <div class="project-card__visual">
               <a
@@ -630,52 +710,52 @@
                 aria-label="Open Car Price Prediction System live app"
                 data-cursor="LIVE"
               >
-              <div class="mockup-frame mockup-frame--car" aria-label="Illustrative UI mockup of Car Price Prediction System">
-                <div class="mockup-topbar">
-                  <div class="mockup-dots"><span></span><span></span><span></span></div>
-                  <span class="mono mockup-route">carprice123.onrender.com</span>
-                  <span class="mockup-badge">XGBOOST &bull; RF</span>
-                </div>
-                <div class="mockup-body">
-                  <div class="mockup-car-chart">
-                    <svg viewBox="0 0 320 110" fill="none" class="chart-svg" aria-hidden="true">
-                      <defs>
-                        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#C8792C" stop-opacity="0.45" />
-                          <stop offset="100%" stop-color="#C8792C" stop-opacity="0" />
-                        </linearGradient>
-                        <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-                          <stop offset="0%" stop-color="#C8792C" />
-                          <stop offset="100%" stop-color="#F4D9A0" />
-                        </linearGradient>
-                      </defs>
-                      <path d="M0 85 L52 72 L105 76 L160 48 L215 38 L268 24 L320 18 L320 110 L0 110 Z" fill="url(#areaGrad)" />
-                      <path d="M0 85 L52 72 L105 76 L160 48 L215 38 L268 24 L320 18" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" />
-                      <circle cx="160" cy="48" r="4" fill="#F4D9A0" />
-                      <circle cx="268" cy="24" r="4" fill="#C8792C" />
-                    </svg>
+                <div class="mockup-frame mockup-frame--car" aria-label="Illustrative UI mockup of Car Price Prediction System">
+                  <div class="mockup-topbar">
+                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                    <span class="mono mockup-route">carprice123.onrender.com</span>
+                    <span class="mockup-badge">XGBOOST &bull; RF</span>
                   </div>
-                  <div class="mockup-algos">
-                    <div class="algo-pill"><span>Linear Regression</span></div>
-                    <div class="algo-pill"><span>Decision Tree</span></div>
-                    <div class="algo-pill"><span>Random Forest</span></div>
-                    <div class="algo-pill algo-pill--active"><span>XGBoost</span></div>
-                  </div>
-                  <div class="mockup-output">
-                    <div>
-                      <span class="mono m-label">VALUATION PIPELINE</span>
-                      <div class="m-result">Resale Price Estimator</div>
+                  <div class="mockup-body">
+                    <div class="mockup-car-chart">
+                      <svg viewBox="0 0 320 110" fill="none" class="chart-svg" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#C8792C" stop-opacity="0.45" />
+                            <stop offset="100%" stop-color="#C8792C" stop-opacity="0" />
+                          </linearGradient>
+                          <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#C8792C" />
+                            <stop offset="100%" stop-color="#F4D9A0" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M0 85 L52 72 L105 76 L160 48 L215 38 L268 24 L320 18 L320 110 L0 110 Z" fill="url(#areaGrad)" />
+                        <path d="M0 85 L52 72 L105 76 L160 48 L215 38 L268 24 L320 18" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" />
+                        <circle cx="160" cy="48" r="4" fill="#F4D9A0" />
+                        <circle cx="268" cy="24" r="4" fill="#C8792C" />
+                      </svg>
                     </div>
-                    <span class="mono m-status">EDA READY</span>
+                    <div class="mockup-algos">
+                      <div class="algo-pill"><span>Linear Regression</span></div>
+                      <div class="algo-pill"><span>Decision Tree</span></div>
+                      <div class="algo-pill"><span>Random Forest</span></div>
+                      <div class="algo-pill algo-pill--active"><span>XGBoost</span></div>
+                    </div>
+                    <div class="mockup-output">
+                      <div>
+                        <span class="mono m-label">VALUATION PIPELINE</span>
+                        <div class="m-result">Resale Price Estimator</div>
+                      </div>
+                      <span class="mono m-status">EDA READY</span>
+                    </div>
                   </div>
                 </div>
-              </div>
               </a>
             </div>
 
             <div class="project-card__info">
               <div class="project-card__meta">
-                <span class="project-index mono">PROJECT 02</span>
+                <span class="project-index mono">FOLIO 02 // PROJECT 02</span>
                 <span class="project-category mono">Machine Learning | Python</span>
               </div>
               <h3 class="project-card__title">CAR PRICE PREDICTION SYSTEM</h3>
@@ -751,21 +831,21 @@
       </div>
     </section>
 
-    <!-- ==================== EDUCATION SECTION ==================== -->
+    <!-- ==================== EDUCATION SECTION (ROYAL 3-PILLAR COLONNADE) ==================== -->
     <section id="education" class="section education">
       <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-code mono">[ 04 // ACADEMIC TIMELINE ]</span>
+        <div class="section-header section-header--centered reveal-up">
+          <span class="section-code mono">[ IV // ACADEMIC CHRONICLE ]</span>
           <h2 class="section-title">EDUCATION <span class="gradient-text">PATH</span></h2>
         </div>
 
-        <div class="timeline">
-          <div class="timeline__track" aria-hidden="true">
+        <div class="colonnade timeline">
+          <div class="timeline__track colonnade__rail" aria-hidden="true">
             <div class="timeline__progress" id="timeline-progress"></div>
           </div>
 
-          <article class="timeline-item reveal-up">
-            <div class="timeline-item__node" aria-hidden="true"></div>
+          <article class="timeline-item colonnade__pillar reveal-up">
+            <div class="colonnade__crest mono" aria-hidden="true">I</div>
             <div class="timeline-item__card glass-card tilt-card">
               <div class="card-glow"></div>
               <div class="timeline-item__top">
@@ -778,8 +858,8 @@
             </div>
           </article>
 
-          <article class="timeline-item reveal-up">
-            <div class="timeline-item__node" aria-hidden="true"></div>
+          <article class="timeline-item colonnade__pillar reveal-up">
+            <div class="colonnade__crest mono" aria-hidden="true">II</div>
             <div class="timeline-item__card glass-card tilt-card">
               <div class="card-glow"></div>
               <div class="timeline-item__top">
@@ -791,8 +871,8 @@
             </div>
           </article>
 
-          <article class="timeline-item reveal-up">
-            <div class="timeline-item__node" aria-hidden="true"></div>
+          <article class="timeline-item colonnade__pillar reveal-up">
+            <div class="colonnade__crest mono" aria-hidden="true">III</div>
             <div class="timeline-item__card glass-card tilt-card">
               <div class="card-glow"></div>
               <div class="timeline-item__top">
@@ -807,30 +887,28 @@
       </div>
     </section>
 
-    <!-- ==================== ACHIEVEMENTS SECTION ==================== -->
+    <!-- ==================== ACHIEVEMENTS SECTION (TWIN HONOR MEDALLIONS) ==================== -->
     <section id="achievements" class="section achievements">
       <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-code mono">[ 05 // MILESTONES ]</span>
+        <div class="section-header section-header--centered reveal-up">
+          <span class="section-code mono">[ V // HONORS &amp; MILESTONES ]</span>
           <h2 class="section-title">KEY <span class="gradient-text">ACHIEVEMENTS</span></h2>
         </div>
 
         <div class="achievements__grid">
-          <article class="achievement-card glass-card tilt-card reveal-up">
+          <article class="achievement-card honor-plaque glass-card tilt-card reveal-up">
             <div class="card-glow"></div>
             <div class="achievement-card__icon" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
-            <div>
-              <span class="mono achievement-tag">DISCIPLINE &amp; CONSISTENCY</span>
-              <h3>100% Attendance Achievement</h3>
-              <p>Recognized for maintaining complete academic attendance, demonstrating dedication, punctuality, and commitment.</p>
-            </div>
+            <span class="mono achievement-tag">DISCIPLINE &amp; CONSISTENCY</span>
+            <h3>100% Attendance Achievement</h3>
+            <p>Recognized for maintaining complete academic attendance, demonstrating dedication, punctuality, and commitment.</p>
           </article>
 
-          <article class="achievement-card glass-card tilt-card reveal-up">
+          <article class="achievement-card honor-plaque glass-card tilt-card reveal-up">
             <div class="card-glow"></div>
             <div class="achievement-card__icon achievement-card__icon--blue" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -838,26 +916,23 @@
                 <path d="M22 4L12 14.01l-3-3" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </div>
-            <div>
-              <span class="mono achievement-tag">APPLIED ENGINEERING</span>
-              <h3>Academic Machine Learning Projects</h3>
-              <p>Successfully completed academic Machine Learning projects including the Crop Recommendation System and Car Price Prediction System.</p>
-            </div>
+            <span class="mono achievement-tag">APPLIED ENGINEERING</span>
+            <h3>Academic Machine Learning Projects</h3>
+            <p>Successfully completed academic Machine Learning projects including the Crop Recommendation System and Car Price Prediction System.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== RESUME SECTION ==================== -->
+    <!-- ==================== RESUME SECTION (ROYAL INVITATION FOLIO) ==================== -->
     <section id="resume" class="section resume-cta">
       <div class="container">
         <div class="resume-banner glass-card reveal-up">
           <div class="resume-banner__glow" aria-hidden="true"></div>
-          <div class="resume-banner__content">
-            <span class="section-code mono">[ 06 // CURRICULUM VITAE ]</span>
-            <h2 class="resume-banner__title">WANT TO KNOW MORE <span class="gradient-text">ABOUT ME?</span></h2>
-            <p class="resume-banner__desc">Explore my academic background, technical skills, and projects.</p>
-          </div>
+          <div class="resume-banner__crest mono" aria-hidden="true">S &bull; K &bull; M</div>
+          <span class="section-code mono">[ VI // CURRICULUM VITAE ]</span>
+          <h2 class="resume-banner__title">WANT TO KNOW MORE <span class="gradient-text">ABOUT ME?</span></h2>
+          <p class="resume-banner__desc">Explore my academic background, technical skills, and projects.</p>
           <div class="resume-banner__action">
             <a
               href="https://drive.google.com/file/d/1gQ7qrrD72zYyWSZmoRCbPOT1u818LqTT/view?usp=drivesdk"
@@ -876,16 +951,16 @@
       </div>
     </section>
 
-    <!-- ==================== CONTACT SECTION ==================== -->
+    <!-- ==================== CONTACT SECTION (CONCIERGE SALON) ==================== -->
     <section id="contact" class="section contact">
       <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-code mono">[ 07 // INITIATE TRANSMISSION ]</span>
-          <h2 class="section-title">LET'S BUILD SOMETHING <span class="gradient-text">AMAZING TOGETHER.</span></h2>
-        </div>
-
         <div class="contact__grid">
           <div class="contact__details reveal-up">
+            <div class="section-header section-header--compact">
+              <span class="section-code mono">[ VII // CONCIERGE &amp; INQUIRIES ]</span>
+              <h2 class="section-title">LET'S BUILD SOMETHING <span class="gradient-text">AMAZING TOGETHER.</span></h2>
+            </div>
+
             <div class="contact-card glass-card">
               <div class="card-glow"></div>
               <span class="mono contact-card__label">DIRECT CHANNELS</span>
@@ -966,6 +1041,11 @@
           <div class="contact__form-wrap reveal-up">
             <form id="contact-form" class="contact-form glass-card" novalidate>
               <div class="card-glow"></div>
+              <div class="ledger-header">
+                <span class="mono ledger-title">SEND A MESSAGE</span>
+                <span class="ledger-crest" aria-hidden="true">&#9830;</span>
+              </div>
+
               <div class="form-grid">
                 <div class="form-field">
                   <label for="contact-name">Name</label>
@@ -1009,44 +1089,50 @@
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== 3-TIER ROYAL FOOTER ==================== -->
   <footer class="site-footer">
-    <div class="container footer__inner">
-      <div class="footer__brand">
+    <div class="container">
+      <div class="footer__top">
         <a href="#home" class="brand-logo">
           <span class="brand-logo__mark" aria-hidden="true"></span>
           <span>SARATH<span class="accent-dot">.</span></span>
         </a>
-        <p class="footer__tagline">"Turning ideas into digital experiences."</p>
+        <a href="#home" class="footer__top-btn mono">BACK TO TOP &uarr;</a>
       </div>
 
-      <div class="footer__center">
-        <p class="footer__credit">DESIGNED &amp; DEVELOPED BY SARATH KUMAR M.</p>
-        <p class="footer__copy mono">&copy; <span id="copyright-year">2026</span> SARATH KUMAR M. ALL RIGHTS RESERVED.</p>
-      </div>
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <p class="footer__tagline">"Turning ideas into digital experiences."</p>
+        </div>
 
-      <div class="footer__socials">
-        <a href="https://github.com/sarathkunar" target="_blank" rel="noopener noreferrer" class="footer-icon js-social-link" data-social="github" aria-label="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/sharath-kumar-m-2888362a1" target="_blank" rel="noopener noreferrer" class="footer-icon js-social-link" data-social="linkedin" aria-label="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-          </svg>
-        </a>
-        <a href="mailto:sarathkumarm478@gmail.com" class="footer-icon" aria-label="Email">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="M22 7l-10 6L2 7" />
-          </svg>
-        </a>
+        <div class="footer__center">
+          <p class="footer__credit">DESIGNED &amp; DEVELOPED BY SARATH KUMAR M.</p>
+          <p class="footer__copy mono">&copy; <span id="copyright-year">2026</span> SARATH KUMAR M. ALL RIGHTS RESERVED.</p>
+        </div>
+
+        <div class="footer__socials">
+          <a href="https://github.com/sarathkunar" target="_blank" rel="noopener noreferrer" class="footer-icon js-social-link" data-social="github" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/sharath-kumar-m-2888362a1" target="_blank" rel="noopener noreferrer" class="footer-icon js-social-link" data-social="linkedin" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+          </a>
+          <a href="mailto:sarathkumarm478@gmail.com" class="footer-icon" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M22 7l-10 6L2 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Project Details Modal (also handles configurable live demo preview) -->
+  <!-- Project Details Modal (fallback when liveUrl is empty) -->
   <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal__backdrop" data-modal-close></div>
     <div class="modal__dialog glass-card">

@@ -276,20 +276,40 @@
       });
     });
 
-    // Education Timeline Progress Line
+    // Education Timeline Progress Line (horizontal colonnade on desktop, vertical on mobile)
     const timelineProgress = document.getElementById('timeline-progress');
     if (timelineProgress) {
+      const isHorizontal = window.innerWidth >= 920;
       gsap.from(timelineProgress, {
-        scaleY: 0,
+        scaleX: isHorizontal ? 0 : 1,
+        scaleY: isHorizontal ? 1 : 0,
         ease: 'none',
         scrollTrigger: {
           trigger: '.timeline',
-          start: 'top 75%',
-          end: 'bottom 65%',
+          start: 'top 78%',
+          end: 'bottom 70%',
           scrub: true,
         },
       });
     }
+  }
+
+  /* ==================== SCROLL PROGRESS BAR ==================== */
+  function initScrollProgress() {
+    const progressBar = document.getElementById('scroll-progress');
+    if (!progressBar) return;
+
+    function updateProgress() {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+      progressBar.style.width = `${(ratio * 100).toFixed(2)}%`;
+    }
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
   }
 
   /* ==================== PRELOADER SEQUENCE ==================== */
@@ -339,6 +359,7 @@
     initParticleCanvas();
     initCursorAndGlow();
     initMicroInteractions();
+    initScrollProgress();
     runPreloader(initGSAPAnimations);
   }
 
