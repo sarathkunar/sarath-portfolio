@@ -42,7 +42,7 @@
         vx: (Math.random() - 0.5) * 0.35,
         vy: (Math.random() - 0.5) * 0.35,
         r: Math.random() * 1.8 + 0.6,
-        color: i % 2 === 0 ? 'rgba(139, 92, 246, 0.55)' : 'rgba(56, 189, 248, 0.5)',
+        color: i % 2 === 0 ? 'rgba(200, 121, 44, 0.45)' : 'rgba(91, 70, 50, 0.35)',
       });
     }
 
@@ -74,7 +74,7 @@
               ctx.beginPath();
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(q.x, q.y);
-              ctx.strokeStyle = `rgba(167, 139, 250, ${(1 - dist / 130) * 0.1})`;
+              ctx.strokeStyle = `rgba(200, 121, 44, ${(1 - dist / 130) * 0.14})`;
               ctx.lineWidth = 1;
               ctx.stroke();
             }

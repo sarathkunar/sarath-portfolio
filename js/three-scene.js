@@ -91,7 +91,7 @@
       ctx.scale(1, 0.42);
       ctx.beginPath();
       ctx.arc(0, 0, scale * 1.38, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
+      ctx.strokeStyle = 'rgba(244, 217, 160, 0.48)';
       ctx.lineWidth = 1.4;
       ctx.stroke();
       ctx.restore();
@@ -107,7 +107,7 @@
         ctx.beginPath();
         ctx.moveTo(p1[0], p1[1]);
         ctx.lineTo(p2[0], p2[1]);
-        ctx.strokeStyle = `rgba(167, 139, 250, ${Math.max(0.18, Math.min(0.85, depthAlpha))})`;
+        ctx.strokeStyle = `rgba(244, 217, 160, ${Math.max(0.22, Math.min(0.88, depthAlpha))})`;
         ctx.lineWidth = 1.4;
         ctx.stroke();
 
@@ -116,16 +116,16 @@
         ctx.beginPath();
         ctx.moveTo(q1[0], q1[1]);
         ctx.lineTo(q2[0], q2[1]);
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = 'rgba(200, 121, 44, 0.72)';
+        ctx.lineWidth = 1.2;
         ctx.stroke();
       });
 
       // Glowing vertices
       projOuter.forEach(([px, py, pz]) => {
         ctx.beginPath();
-        ctx.arc(px, py, pz > 0 ? 3 : 2, 0, Math.PI * 2);
-        ctx.fillStyle = pz > 0 ? '#38BDF8' : 'rgba(139, 92, 246, 0.7)';
+        ctx.arc(px, py, pz > 0 ? 3.2 : 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = pz > 0 ? '#F4D9A0' : 'rgba(200, 121, 44, 0.82)';
         ctx.fill();
       });
 
@@ -171,16 +171,16 @@
     renderer.setSize(width, height, false);
 
     // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+    const ambientLight = new THREE.AmbientLight(0xfaf2e1, 0.68);
     scene.add(ambientLight);
 
-    const purpleLight = new THREE.PointLight(0x8b5cf6, 2.6, 18);
-    purpleLight.position.set(3.2, 2.8, 4);
-    scene.add(purpleLight);
+    const goldLight = new THREE.PointLight(0xc8792c, 2.8, 18);
+    goldLight.position.set(3.2, 2.8, 4);
+    scene.add(goldLight);
 
-    const blueLight = new THREE.PointLight(0x38bdf8, 2.4, 18);
-    blueLight.position.set(-3.2, -2.4, 3.5);
-    scene.add(blueLight);
+    const champagneLight = new THREE.PointLight(0xf4d9a0, 2.5, 18);
+    champagneLight.position.set(-3.2, -2.4, 3.5);
+    scene.add(champagneLight);
 
     // Main 3D Group
     const coreGroup = new THREE.Group();
@@ -189,10 +189,10 @@
     // Outer Wireframe Icosahedron
     const outerGeo = new THREE.IcosahedronGeometry(1.48, 1);
     const outerMat = new THREE.MeshBasicMaterial({
-      color: 0xa78bfa,
+      color: 0xf4d9a0,
       wireframe: true,
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.42,
     });
     const outerMesh = new THREE.Mesh(outerGeo, outerMat);
     coreGroup.add(outerMesh);
@@ -200,11 +200,11 @@
     // Inner Glowing Core
     const innerGeo = new THREE.OctahedronGeometry(0.84, 0);
     const innerMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x1d4ed8,
+      color: 0xc8792c,
+      emissive: 0x8b4e18,
       emissiveIntensity: 0.55,
-      metalness: 0.72,
-      roughness: 0.22,
+      metalness: 0.78,
+      roughness: 0.24,
       flatShading: true,
     });
     const innerMesh = new THREE.Mesh(innerGeo, innerMat);
@@ -213,9 +213,9 @@
     // Orbital Ring
     const ringGeo = new THREE.TorusGeometry(1.92, 0.015, 16, 120);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xf4d9a0,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.58,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     ringMesh.rotation.x = Math.PI * 0.34;
@@ -236,10 +236,10 @@
     const particlesGeo = new THREE.BufferGeometry();
     particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const particlesMat = new THREE.PointsMaterial({
-      color: 0xa78bfa,
-      size: 0.042,
+      color: 0xf4d9a0,
+      size: 0.044,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.82,
     });
     const particleCloud = new THREE.Points(particlesGeo, particlesMat);
     coreGroup.add(particleCloud);
