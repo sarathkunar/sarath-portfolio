@@ -87,6 +87,218 @@
     render();
   }
 
+  /* ==================== MAGIC-LINE CURSOR TRAIL CANVAS ==================== */
+  function initMagicLineCursor() {
+    const canvas = document.getElementById('magic-cursor-canvas');
+    if (!canvas || prefersReducedMotion) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const points = [];
+    const sparkles = [];
+    const maxPoints = 32;
+    let pointerActive = false;
+    let lastX = width / 2;
+    let lastY = height / 2;
+    let lastMoveTime = 0;
+
+    function pushPoint(x, y) {
+      const dx = x - lastX;
+      const dy = y - lastY;
+      const speed = Math.hypot(dx, dy);
+
+      points.push({ x, y, life: 1, width: Math.min(5.2, 1.8 + speed * 0.08) });
+      if (points.length > maxPoints) {
+        points.shift();
+      }
+
+      // Emit delicate gold starlight sparkles along the magic line
+      if (speed > 2.5) {
+        const count = Math.min(3, Math.ceil(speed / 16));
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const vel = Math.random() * 1.4 + 0.35;
+          sparkles.push({
+            x: x + (Math.random() - 0.5) * 10,
+            y: y + (Math.random() - 0.5) * 10,
+            vx: Math.cos(angle) * vel,
+            vy: Math.sin(angle) * vel - 0.25,
+            size: Math.random() * 3.2 + 1.2,
+            life: 1,
+            decay: Math.random() * 0.025 + 0.018,
+            gold: Math.random() > 0.35,
+          });
+        }
+      }
+
+      lastX = x;
+      lastY = y;
+      lastMoveTime = performance.now();
+      pointerActive = true;
+    }
+
+    function spawnBurst(x, y) {
+      for (let i = 0; i < 16; i++) {
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.25;
+        const vel = Math.random() * 3.4 + 1.2;
+        sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * vel,
+          vy: Math.sin(angle) * vel,
+          size: Math.random() * 3.6 + 1.4,
+          life: 1,
+          decay: Math.random() * 0.022 + 0.016,
+          gold: i % 2 === 0,
+        });
+      }
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      pushPoint(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length) {
+        pushPoint(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerdown', (e) => {
+      spawnBurst(e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      pointerActive = false;
+    });
+
+    function drawStar(x, y, r, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2;
+        const outerX = Math.cos(a) * r;
+        const outerY = Math.sin(a) * r;
+        const innerA = a + Math.PI / 4;
+        const innerX = Math.cos(innerA) * (r * 0.28);
+        const innerY = Math.sin(innerA) * (r * 0.28);
+        if (i === 0) ctx.moveTo(outerX, outerY);
+        else ctx.lineTo(outerX, outerY);
+        ctx.lineTo(innerX, innerY);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function render(now) {
+      ctx.clearRect(0, 0, width, height);
+
+      // Smoothly age trail points so the ribbon dissolves elegantly when idle
+      const idleDecay = now - lastMoveTime > 90 ? 0.065 : 0.036;
+      for (let i = points.length - 1; i >= 0; i--) {
+        points[i].life -= idleDecay;
+        if (points[i].life <= 0) {
+          points.splice(i, 1);
+        }
+      }
+
+      // Draw luminous layered magic-line ribbon (smooth quadratic curves)
+      if (points.length > 2) {
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (let i = 1; i < points.length - 1; i++) {
+          const p0 = points[i - 1];
+          const p1 = points[i];
+          const p2 = points[i + 1];
+          const t = i / points.length;
+          const alpha = Math.max(0, p1.life) * t;
+          if (alpha <= 0.01) continue;
+
+          const midX1 = (p0.x + p1.x) * 0.5;
+          const midY1 = (p0.y + p1.y) * 0.5;
+          const midX2 = (p1.x + p2.x) * 0.5;
+          const midY2 = (p1.y + p2.y) * 0.5;
+
+          // Outer warm amber-gold glow ribbon
+          ctx.beginPath();
+          ctx.moveTo(midX1, midY1);
+          ctx.quadraticCurveTo(p1.x, p1.y, midX2, midY2);
+          ctx.strokeStyle = `rgba(200, 121, 44, ${alpha * 0.52})`;
+          ctx.lineWidth = p1.width * t * 2.8;
+          ctx.stroke();
+
+          // Inner champagne-white silky core line
+          ctx.beginPath();
+          ctx.moveTo(midX1, midY1);
+          ctx.quadraticCurveTo(p1.x, p1.y, midX2, midY2);
+          ctx.strokeStyle = `rgba(255, 244, 214, ${alpha * 0.92})`;
+          ctx.lineWidth = Math.max(0.8, p1.width * t * 0.9);
+          ctx.stroke();
+        }
+
+        // Bright glowing wand tip at cursor head
+        const head = points[points.length - 1];
+        if (pointerActive && head.life > 0.25) {
+          const grad = ctx.createRadialGradient(head.x, head.y, 0, head.x, head.y, 18);
+          grad.addColorStop(0, `rgba(255, 248, 224, ${head.life * 0.9})`);
+          grad.addColorStop(0.35, `rgba(229, 154, 70, ${head.life * 0.45})`);
+          grad.addColorStop(1, 'rgba(200, 121, 44, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(head.x, head.y, 18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Draw sparkling golden motes
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.96;
+        s.vy *= 0.96;
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        drawStar(
+          s.x,
+          s.y,
+          s.size * (0.65 + s.life * 0.45),
+          s.gold ? '#F4D9A0' : '#E59A46',
+          s.life * 0.95
+        );
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  }
+
   /* ==================== CUSTOM CURSOR & GLOW ==================== */
   function initCursorAndGlow() {
     const glow = document.getElementById('cursor-glow');
@@ -276,17 +488,18 @@
       });
     }
 
-    // Royal marquee ribbon horizontal scrub (glides left on scroll down, reverses right on scroll up)
-    const ribbonTrack = document.querySelector('.royal-ribbon__track');
-    if (ribbonTrack) {
+    // Royal marquee ribbon — keep CSS ribbonScroll smoothly running continuously,
+    // and apply a subtle scroll-scrubbed skew/elevation pulse to the wrapper itself
+    const ribbonWrap = document.querySelector('.royal-ribbon');
+    if (ribbonWrap) {
       gsap.fromTo(
-        ribbonTrack,
-        { xPercent: 0 },
+        ribbonWrap,
+        { backgroundPosition: '0% 50%' },
         {
-          xPercent: -10,
+          backgroundPosition: '100% 50%',
           ease: 'none',
           scrollTrigger: {
-            trigger: '.royal-ribbon',
+            trigger: ribbonWrap,
             start: 'top bottom',
             end: 'bottom top',
             scrub: 0.6,
@@ -436,6 +649,7 @@
 
   function init() {
     initParticleCanvas();
+    initMagicLineCursor();
     initCursorAndGlow();
     initMicroInteractions();
     initScrollProgress();
