@@ -245,36 +245,115 @@
         '-=0.55'
       );
 
-    // Parallax HUD cards
+    // Parallax HUD cards (smoothly reverses on scroll up)
     document.querySelectorAll('[data-parallax]').forEach((el) => {
       const speed = Number(el.getAttribute('data-parallax')) || 15;
       gsap.to(el, {
-        y: -speed,
+        y: -speed * 1.4,
         ease: 'none',
         scrollTrigger: {
           trigger: '.hero',
           start: 'top top',
           end: 'bottom top',
-          scrub: true,
+          scrub: 0.65,
         },
       });
     });
 
-    // Section Scroll Reveals
-    gsap.utils.toArray('.reveal-up').forEach((el) => {
-      gsap.from(el, {
-        y: 36,
-        opacity: 0,
-        duration: 0.85,
-        ease: 'power3.out',
-        clearProps: 'transform',
+    // Hero arch pedestal subtle depth parallax (reverses on scroll up)
+    const heroArch = document.querySelector('.hero-arch');
+    if (heroArch) {
+      gsap.to(heroArch, {
+        y: 38,
+        scale: 0.965,
+        ease: 'none',
         scrollTrigger: {
-          trigger: el,
-          start: 'top 86%',
-          once: true,
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.75,
         },
       });
+    }
+
+    // Royal marquee ribbon horizontal scrub (glides left on scroll down, reverses right on scroll up)
+    const ribbonTrack = document.querySelector('.royal-ribbon__track');
+    if (ribbonTrack) {
+      gsap.fromTo(
+        ribbonTrack,
+        { xPercent: 0 },
+        {
+          xPercent: -10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.royal-ribbon',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        }
+      );
+    }
+
+    // Bidirectional Section Scroll Reveals (play on scroll down, gracefully reverse on scroll out/up)
+    gsap.utils.toArray('.reveal-up').forEach((el) => {
+      gsap.fromTo(
+        el,
+        { y: 38, opacity: 0, scale: 0.985 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.72,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            end: 'bottom 8%',
+            toggleActions: 'play reverse play reverse',
+          },
+        }
+      );
     });
+
+    // Editorial project visuals depth scrub (smooth reverse when scrolling back up)
+    gsap.utils.toArray('.project-card__visual').forEach((visual) => {
+      gsap.fromTo(
+        visual,
+        { y: 24 },
+        {
+          y: -24,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: visual,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        }
+      );
+    });
+
+    // Resume crest subtle breathing expansion (unwinds smoothly in reverse on scroll up)
+    const resumeCrest = document.querySelector('.resume-banner__crest');
+    if (resumeCrest) {
+      gsap.fromTo(
+        resumeCrest,
+        { scale: 0.92, letterSpacing: '0.16em', opacity: 0.75 },
+        {
+          scale: 1.04,
+          letterSpacing: '0.32em',
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.resume-banner',
+            start: 'top 90%',
+            end: 'center center',
+            scrub: 0.75,
+          },
+        }
+      );
+    }
 
     // Education Timeline Progress Line (horizontal colonnade on desktop, vertical on mobile)
     const timelineProgress = document.getElementById('timeline-progress');
@@ -286,9 +365,9 @@
         ease: 'none',
         scrollTrigger: {
           trigger: '.timeline',
-          start: 'top 78%',
-          end: 'bottom 70%',
-          scrub: true,
+          start: 'top 80%',
+          end: 'bottom 68%',
+          scrub: 0.65,
         },
       });
     }

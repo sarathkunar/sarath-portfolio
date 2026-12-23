@@ -78,17 +78,50 @@
     const sections = document.querySelectorAll('main section[id]');
     const transitionOverlay = document.getElementById('page-transition');
 
+    let lastScrollY = window.scrollY || 0;
+    let ticking = false;
+
     function updateHeaderOnScroll() {
       if (!header) return;
-      if (window.scrollY > 30) {
+      const currentY = Math.max(0, window.scrollY || 0);
+      const delta = currentY - lastScrollY;
+      const menuOpen = document.body.classList.contains('menu-open');
+
+      // Condense into compact floating royal pill bar once scrolled past hero top
+      if (currentY > 40) {
         header.classList.add('is-scrolled');
       } else {
         header.classList.remove('is-scrolled');
+        header.classList.remove('is-hidden');
+        document.documentElement.dataset.scrollDir = 'top';
+        lastScrollY = currentY;
+        return;
+      }
+
+      // Apply hysteresis so tiny wheel jitters don't flicker the navbar
+      if (Math.abs(delta) >= 6) {
+        if (delta > 0 && currentY > 140 && !menuOpen) {
+          header.classList.add('is-hidden');
+          document.documentElement.dataset.scrollDir = 'down';
+        } else if (delta < 0) {
+          header.classList.remove('is-hidden');
+          document.documentElement.dataset.scrollDir = 'up';
+        }
+        lastScrollY = currentY;
       }
     }
 
+    function onScrollHeader() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        updateHeaderOnScroll();
+        ticking = false;
+      });
+    }
+
     updateHeaderOnScroll();
-    window.addEventListener('scroll', updateHeaderOnScroll, { passive: true });
+    window.addEventListener('scroll', onScrollHeader, { passive: true });
 
     // Active section indicator via IntersectionObserver
     if (sections.length && navLinks.length) {
